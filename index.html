@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legendary Training Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #faf8f5;
+      --color-surface: #ffffff;
+      --color-primary: #2d6a4f;
+      --color-primary-light: #40916c;
+      --color-accent: #d4a373;
+      --color-text: #1b4332;
+      --color-text-muted: #52796f;
+      --shadow: 0 4px 20px rgba(45, 106, 79, 0.08);
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--color-surface);
+      box-shadow: var(--shadow);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+    .logo span { color: var(--color-accent); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    nav a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--color-primary); }
+
+    .role-select {
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      background: var(--color-surface);
+      cursor: pointer;
+    }
+    .role-select:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+
+    .nav-btn {
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      color: var(--color-primary);
+      background: transparent;
+    }
+    .nav-btn:hover { background: rgba(45, 106, 79, 0.1); }
+    .nav-btn.btn-primary { background: var(--color-primary); color: white; }
+    .nav-btn.btn-primary:hover { background: var(--color-primary-light); }
+    .nav-user { font-weight: 600; font-size: 0.9rem; font-family: inherit; color: var(--color-primary); margin-right: 0.25rem; }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem;
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.5rem;
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--color-text-muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.75rem;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+      margin-top: 0;
+    }
+
+    .sessions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .session-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .session-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(45, 106, 79, 0.12);
+    }
+    .session-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--color-primary);
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+    .session-meta { font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 0.75rem; }
+    .session-card p { font-size: 0.95rem; margin-bottom: 1rem; }
+    .session-price { font-weight: 700; color: var(--color-primary); margin-bottom: 1rem; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-primary { background: var(--color-primary); color: white; }
+    .btn-primary:hover { background: var(--color-primary-light); }
+    .btn-secondary { background: var(--color-bg); color: var(--color-primary); border: 1px solid var(--color-primary); }
+    .btn-secondary:hover { background: rgba(45, 106, 79, 0.1); }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 67, 50, 0.4);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.is-open { display: flex; }
+
+    .modal {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      max-width: 440px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal.modal-wide { max-width: 560px; }
+
+    .modal-header {
+      padding: 1.5rem 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .modal-header h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--color-primary);
+      margin: 0;
+      font-size: 1.35rem;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.25rem;
+    }
+    .modal-close:hover { color: var(--color-text); }
+
+    .modal-body { padding: 1rem 1.5rem 1.5rem; }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .form-group textarea { min-height: 80px; resize: vertical; }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+    }
+
+    .booking-summary {
+      background: var(--color-bg);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+    .booking-summary strong { color: var(--color-primary); }
+
+    .confirmation-banner {
+      display: none;
+      background: var(--color-primary);
+      color: white;
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    .confirmation-banner.is-visible { display: block; }
+
+    /* Admin */
+    .admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .admin-tabs .btn { padding: 0.5rem 1rem; font-size: 0.9rem; }
+    .admin-tabs .btn.active { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+
+    .bookings-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--color-surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .bookings-table th,
+    .bookings-table td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    .bookings-table th {
+      background: var(--color-primary);
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .bookings-table tr:last-child td { border-bottom: none; }
+    .bookings-table tr:hover td { background: rgba(45, 106, 79, 0.04); }
+    .bookings-empty { padding: 2rem; text-align: center; color: var(--color-text-muted); background: var(--color-surface); border-radius: var(--radius); }
+
+    .report-box {
+      background: var(--color-surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .report-box h3 { margin-top: 0; font-family: 'Fredoka', sans-serif; color: var(--color-primary); }
+    .report-box pre { white-space: pre-wrap; font-size: 0.9rem; margin: 0; }
+    .report-stats { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+    .report-stat { background: var(--color-bg); padding: 1rem 1.25rem; border-radius: 8px; min-width: 140px; }
+    .report-stat .value { font-size: 1.5rem; font-weight: 700; color: var(--color-primary); }
+    .report-stat .label { font-size: 0.85rem; color: var(--color-text-muted); }
+
+    /* Trainer */
+    .trainer-panel {
+      background: var(--color-surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .trainer-panel h3 { margin-top: 0; font-family: 'Fredoka', sans-serif; color: var(--color-primary); }
+    .slot-list { list-style: none; padding: 0; margin: 0; }
+    .slot-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+    }
+    .slot-list li:last-child { border-bottom: none; }
+    .add-slot-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .add-slot-row .form-group { margin-bottom: 0; flex: 1; min-width: 120px; }
+    .trainer-badge {
+      display: inline-block;
+      background: var(--color-primary);
+      color: white;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 1rem; }
+      .hero h1 { font-size: 1.85rem; }
+      main { padding: 1rem; }
+      .bookings-table { font-size: 0.85rem; }
+      .bookings-table th, .bookings-table td { padding: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="#" id="nav-home" class="logo">Legendary <span>Training</span></a>
+      <nav id="header-nav">
+        <button type="button" id="nav-login" class="nav-btn">Log in</button>
+        <button type="button" id="nav-signup" class="nav-btn btn-primary">Sign up</button>
+        <span id="nav-when-logged-in" style="display: none;">
+          <button type="button" id="nav-book" class="nav-btn">Book</button>
+          <button type="button" id="nav-owner-profile" class="nav-btn">My pets</button>
+          <button type="button" id="nav-create-class" class="nav-btn" style="display: none;">Create class</button>
+          <button type="button" id="nav-reports" class="nav-btn" style="display: none;">Reports</button>
+          <span id="nav-user-name" class="nav-user"></span>
+          <button type="button" id="nav-logout" class="nav-btn">Log out</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="confirmation-banner" class="confirmation-banner" aria-live="polite"></div>
+
+    <!-- Home: sessions list (everyone sees this) -->
+    <div id="screen-home" class="screen active">
+      <section class="hero">
+        <h1>Pet Training Services</h1>
+        <p>View classes below. Log in to book a session. Trainers and admins can create classes and access reports.</p>
+        <p><button type="button" id="hero-book-btn" class="btn btn-primary" style="margin-top: 0.5rem;">Book a session</button></p>
+      </section>
+      <h2 id="sessions" class="section-title">Sessions</h2>
+      <p style="margin-bottom:0.5rem;">
+        <button type="button" id="filter-toggle-btn" class="btn btn-secondary" aria-expanded="false" aria-controls="sessions-filters">Show filters</button>
+      </p>
+      <div id="sessions-filters" class="trainer-panel filters-panel" style="margin-bottom:1rem; display:none;" role="region" aria-label="Session filters">
+        <h3 class="section-title" style="font-size:1.1rem;">Filters</h3>
+        <div class="add-slot-row" style="flex-wrap:wrap;">
+          <div class="form-group">
+            <label for="filter-date-from">Date from</label>
+            <input type="date" id="filter-date-from">
+          </div>
+          <div class="form-group">
+            <label for="filter-date-to">Date to</label>
+            <input type="date" id="filter-date-to">
+          </div>
+          <div class="form-group">
+            <label for="filter-time-from">Time from</label>
+            <input type="time" id="filter-time-from">
+          </div>
+          <div class="form-group">
+            <label for="filter-time-to">Time to</label>
+            <input type="time" id="filter-time-to">
+          </div>
+          <div class="form-group">
+            <label for="filter-duration-min">Duration min (minutes)</label>
+            <input type="number" id="filter-duration-min" min="0" placeholder="any" style="width:5rem;">
+          </div>
+          <div class="form-group">
+            <label for="filter-duration-max">Duration max (minutes)</label>
+            <input type="number" id="filter-duration-max" min="0" placeholder="any" style="width:5rem;">
+          </div>
+          <div class="form-group">
+            <label for="filter-size-min">Group size min</label>
+            <input type="number" id="filter-size-min" min="0" placeholder="any" style="width:5rem;">
+          </div>
+          <div class="form-group">
+            <label for="filter-size-max">Group size max</label>
+            <input type="number" id="filter-size-max" min="0" placeholder="any" style="width:5rem;">
+          </div>
+          <div class="form-group">
+            <label for="filter-breed">Breed</label>
+            <select id="filter-breed">
+              <option value="">Any breed</option>
+            </select>
+          </div>
+          <div class="form-group" style="align-self:flex-end;">
+            <button type="button" id="filter-apply" class="btn btn-primary">Apply</button>
+            <button type="button" id="filter-clear" class="btn btn-secondary">Clear</button>
+          </div>
+        </div>
+      </div>
+      <div id="sessions-grid" class="sessions-grid"></div>
+    </div>
+
+    <!-- Class detail page -->
+    <div id="screen-class-detail" class="screen">
+      <section class="hero">
+        <button type="button" id="class-detail-back" class="btn btn-secondary" style="margin-bottom:0.5rem;">← Back to sessions</button>
+        <h1 id="class-detail-name">Class name</h1>
+        <p id="class-detail-meta" style="max-width:640px;"></p>
+      </section>
+      <div class="trainer-panel">
+        <h3 class="section-title">About this class</h3>
+        <p id="class-detail-description"></p>
+        <p id="class-detail-extra" style="color:var(--color-text-muted);font-size:0.9rem;"></p>
+        <button type="button" id="class-detail-book" class="btn btn-primary">Book this class</button>
+      </div>
+      <div class="trainer-panel">
+        <h3 class="section-title">Reviews</h3>
+        <div id="class-detail-review-summary" class="booking-summary" style="margin-bottom:0.75rem;"></div>
+        <div id="class-detail-review-empty" style="display:none;color:var(--color-text-muted);font-size:0.9rem;margin-bottom:0.75rem;">
+          No reviews yet. Be the first to leave one.
+        </div>
+        <ul id="class-detail-review-list" class="slot-list" style="margin-bottom:1rem;"></ul>
+        <div id="class-detail-review-form-wrap">
+          <h4 class="section-title" style="font-size:1.05rem;">Leave a review</h4>
+          <form id="class-detail-review-form">
+            <div class="form-group">
+              <label for="class-detail-review-rating">Rating</label>
+              <select id="class-detail-review-rating" required>
+                <option value="">Choose a rating</option>
+                <option value="5">5 – Excellent</option>
+                <option value="4">4 – Good</option>
+                <option value="3">3 – Okay</option>
+                <option value="2">2 – Poor</option>
+                <option value="1">1 – Bad</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="class-detail-review-comment">Comment</label>
+              <textarea id="class-detail-review-comment" rows="3" placeholder="What went well? Anything to improve?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit review</button>
+          </form>
+        </div>
+        <p id="class-detail-review-login-note" style="display:none;color:var(--color-text-muted);font-size:0.9rem;margin-top:0.75rem;">
+          Please log in to leave a review.
+        </p>
+      </div>
+    </div>
+
+    <!-- Owner profile: pets -->
+    <div id="screen-owner-profile" class="screen">
+      <section class="hero">
+        <h1>Your pets</h1>
+        <p>Keep track of your dogs, their breeds, and vaccination status. This helps trainers prepare for your visit.</p>
+      </section>
+      <div class="trainer-panel">
+        <h3 class="section-title">Add a pet</h3>
+        <form id="owner-pet-form">
+          <div class="form-group">
+            <label for="owner-pet-name">Pet name</label>
+            <input type="text" id="owner-pet-name" required placeholder="e.g. Max">
+          </div>
+          <div class="form-group">
+            <label for="owner-pet-breed">Breed</label>
+            <input type="text" id="owner-pet-breed" required placeholder="e.g. Labrador Retriever">
+          </div>
+          <div class="form-group">
+            <label for="owner-pet-size">Size</label>
+            <select id="owner-pet-size">
+              <option value="">Select size (optional)</option>
+              <option value="small">Small</option>
+              <option value="medium">Medium</option>
+              <option value="large">Large</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Health</label>
+            <label style="display:block;font-size:0.9rem;">
+              <input type="checkbox" id="owner-pet-vaccinated">
+              Vaccinations up to date
+            </label>
+            <label style="display:block;font-size:0.9rem;">
+              <input type="checkbox" id="owner-pet-spayed">
+              Spayed / neutered
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">Save pet</button>
+        </form>
+      </div>
+      <div class="trainer-panel">
+        <h3 class="section-title">Your pets on file</h3>
+        <div id="owner-pets-empty" style="color:var(--color-text-muted);font-size:0.9rem;">No pets saved yet.</div>
+        <ul id="owner-pets-list" class="slot-list"></ul>
+      </div>
+    </div>
+
+    <!-- Create class (trainer + admin) -->
+    <div id="screen-create-class" class="screen">
+      <section class="hero">
+        <h1>Create a class</h1>
+        <p>Add classes so pet owners can book with you.</p>
+      </section>
+      <div class="trainer-panel">
+        <h3 class="section-title">My Profile</h3>
+        <form id="trainer-profile-form-dashboard">
+          <div class="form-group">
+            <label for="trainer-name-dash">Display name</label>
+            <input type="text" id="trainer-name-dash" placeholder="e.g. Alex Rivera" required>
+          </div>
+          <div class="form-group">
+            <label for="trainer-bio-dash">Bio</label>
+            <textarea id="trainer-bio-dash" placeholder="A short bio about your experience and approach..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="trainer-specialties-dash">Specialties (comma-separated)</label>
+            <input type="text" id="trainer-specialties-dash" placeholder="e.g. Puppy basics, Agility, Behavior">
+          </div>
+          <button type="submit" class="btn btn-primary">Save profile</button>
+        </form>
+      </div>
+      <div class="trainer-panel">
+        <h3 class="section-title">Create a class</h3>
+        <p style="margin-top:0;color:var(--color-text-muted);">Add a class with a name, description, class size, time, duration, and recommended breeds.</p>
+        <form id="create-class-form">
+          <div class="form-group">
+            <label for="class-name">Class name</label>
+            <input type="text" id="class-name" placeholder="e.g. Puppy Basics – Tuesday AM" required>
+          </div>
+          <div class="form-group">
+            <label for="class-description">Description</label>
+            <textarea id="class-description" placeholder="What this class covers and who it's for..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="class-size">Class size (capacity)</label>
+            <input type="number" id="class-size" min="1" required placeholder="e.g. 1 for one-on-one">
+          </div>
+          <div class="form-group">
+            <label for="class-price">Price ($)</label>
+            <input type="number" id="class-price" min="0" step="0.01" placeholder="e.g. 45" required>
+          </div>
+          <div class="add-slot-row">
+            <div class="form-group">
+              <label for="class-date">Date</label>
+              <input type="date" id="class-date" required>
+            </div>
+            <div class="form-group">
+              <label for="class-time">Time</label>
+              <input type="time" id="class-time" required>
+            </div>
+            <div class="form-group">
+              <label for="class-duration">Duration (minutes)</label>
+              <input type="number" id="class-duration" min="15" step="15" placeholder="e.g. 60" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Package / recurring (optional)</label>
+            <div class="add-slot-row" style="flex-wrap:wrap;gap:0.5rem;">
+              <label style="display:flex;align-items:center;gap:0.4rem;margin:0;">
+                <input type="checkbox" id="class-is-package">
+                <span>Create a package / recurring series</span>
+              </label>
+              <div class="form-group" style="margin:0;">
+                <label for="class-package-count">Sessions in package</label>
+                <input type="number" id="class-package-count" min="2" step="1" placeholder="e.g. 4">
+              </div>
+              <div style="font-size:0.8rem;color:var(--color-text-muted);margin:0;">
+                When enabled, this creates weekly sessions starting from the date above.
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Recommended dog breeds</label>
+            <div class="add-slot-row">
+              <input type="text" id="class-breed-input" placeholder="e.g. Labrador" style="flex:1;min-width:120px;">
+              <button type="button" id="class-add-breed" class="btn btn-secondary">Add breed</button>
+            </div>
+            <ul id="class-breeds-list" class="slot-list" style="margin-top:0.5rem;"></ul>
+          </div>
+          <button type="submit" class="btn btn-primary">Create class</button>
+        </form>
+        <h4 style="font-size:1rem;margin:1.5rem 0 0.5rem;color:var(--color-text-muted);">My classes</h4>
+        <ul id="trainer-classes-list" class="slot-list"></ul>
+      </div>
+      <div class="trainer-panel">
+        <h3 class="section-title">My bookings</h3>
+        <div id="trainer-bookings-list"></div>
+      </div>
+    </div>
+
+    <!-- Reports (admin only) -->
+    <div id="screen-reports" class="screen">
+      <section class="hero">
+        <h1>Reports</h1>
+        <p>View training bookings and generate reports.</p>
+      </section>
+      <div class="admin-tabs">
+        <button type="button" class="btn btn-secondary active" data-tab="bookings">View bookings</button>
+        <button type="button" class="btn btn-secondary" data-tab="reports">Generate report</button>
+      </div>
+      <div id="admin-bookings" class="admin-tab-content">
+        <h2 class="section-title">All training bookings</h2>
+        <p style="color:var(--color-text-muted);font-size:0.9rem;">You can delete a booking using the Delete button.</p>
+        <div id="bookings-table-wrap"></div>
+      </div>
+      <div id="admin-reports" class="admin-tab-content" style="display: none;">
+        <h2 class="section-title">Report</h2>
+        <div id="report-output"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Login modal -->
+  <div id="login-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="login-modal-title">
+      <div class="modal-header">
+        <h2 id="login-modal-title">Log in</h2>
+        <button type="button" class="modal-close" id="login-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" placeholder="Your email" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Log in</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup modal -->
+  <div id="signup-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="signup-modal-title">
+      <div class="modal-header">
+        <h2 id="signup-modal-title">Sign up</h2>
+        <button type="button" class="modal-close" id="signup-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="signup-name">Name</label>
+            <input type="text" id="signup-name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" placeholder="Your email" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" placeholder="Choose a password" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-role">Account type</label>
+            <select id="signup-role" required>
+              <option value="owner">Owner (book sessions only)</option>
+              <option value="trainer">Trainer (book + create sessions)</option>
+              <option value="admin">Admin (book + create + reports)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Create account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking modal -->
+  <div id="booking-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Book a session</h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="booking-session-picker" class="form-group" style="display: none;">
+          <label for="booking-session">Choose a session</label>
+          <select id="booking-session">
+            <option value="">Select a session</option>
+          </select>
+        </div>
+        <div id="booking-class-picker" class="form-group" style="display: none;">
+          <label for="booking-class-select">Choose a class</label>
+          <select id="booking-class-select">
+            <option value="">Select a class</option>
+          </select>
+        </div>
+        <div id="booking-summary" class="booking-summary"></div>
+        <form id="booking-form" method="dialog" onsubmit="return false;">
+          <div class="form-group">
+            <label for="client-name">Your name</label>
+            <input type="text" id="client-name" name="clientName" required placeholder="e.g. Jane Smith">
+          </div>
+          <div class="form-group">
+            <label for="pet-name">Pet's name</label>
+            <input type="text" id="pet-name" name="petName" required placeholder="e.g. Max">
+          </div>
+          <div id="booking-package-row" class="form-group" style="display:none;">
+            <label style="display:flex;align-items:center;gap:0.4rem;">
+              <input type="checkbox" id="booking-package-all">
+              <span>Book all sessions in this package</span>
+            </label>
+            <p style="margin:0;font-size:0.8rem;color:var(--color-text-muted);">
+              When checked, we'll book every date in this package, if there is space.
+            </p>
+          </div>
+          <div id="booking-trainer-row" class="form-group" style="display: none;">
+            <label for="booking-trainer">Trainer</label>
+            <select id="booking-trainer">
+              <option value="">Select a trainer</option>
+            </select>
+          </div>
+          <div id="booking-slot-row" class="form-group" style="display: none;">
+            <label for="booking-slot">Available time</label>
+            <select id="booking-slot">
+              <option value="">Select date & time</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm booking</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review modal -->
+  <div id="review-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="review-title">
+      <div class="modal-header">
+        <h2 id="review-title">Class reviews</h2>
+        <button type="button" class="modal-close" id="review-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="review-summary-text" class="booking-summary" style="margin-bottom:0.75rem;"></div>
+        <div id="review-list-empty" style="display:none;color:var(--color-text-muted);font-size:0.9rem;margin-bottom:0.75rem;">
+          No reviews yet. Be the first to leave one.
+        </div>
+        <ul id="review-list" class="slot-list" style="margin-bottom:1rem;"></ul>
+        <div id="review-form-wrap">
+          <h3 class="section-title" style="font-size:1.05rem;">Leave a review</h3>
+          <form id="review-form">
+            <div class="form-group">
+              <label for="review-rating">Rating</label>
+              <select id="review-rating" required>
+                <option value="">Choose a rating</option>
+                <option value="5">5 – Excellent</option>
+                <option value="4">4 – Good</option>
+                <option value="3">3 – Okay</option>
+                <option value="2">2 – Poor</option>
+                <option value="1">1 – Bad</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="review-comment">Comment</label>
+              <textarea id="review-comment" rows="3" placeholder="What went well? Anything to improve?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Submit review</button>
+          </form>
+        </div>
+        <p id="review-login-note" style="display:none;color:var(--color-text-muted);font-size:0.9rem;margin-top:0.75rem;">
+          Please log in to leave a review.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
